@@ -6,3 +6,8 @@ import type { ClassValue } from 'clsx'
 export function cn(...inputs: Array<ClassValue>) {
   return twMerge(clsx(inputs))
 }
+
+// "+220 212 3917" -> "tel:+2202123917" so phones dial from any device.
+export function telHref(number: string) {
+  return `tel:${number.replace(/[^\d+]/g, '')}`
+}

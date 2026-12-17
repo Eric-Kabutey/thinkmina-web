@@ -1,5 +1,4 @@
-
-@import "tailwindcss";
+@import 'tailwindcss';
 
 * {
   box-sizing: border-box;
@@ -11,29 +10,220 @@ body,
   min-height: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* cleanstart:tokens: brand tokens. Components use bg-primary or text-foreground, never hex values. */
 :root {
+  /* Think Mina brand: gold on black, from the old site's styles and logo (#D2B13B / #010001). */
   --background: #ffffff;
-  --foreground: #171717;
-  --primary: #d2461a;
-  --primary-foreground: #171717;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --border: #e4e4e7;
-  --radius: 0.5rem;
+  --foreground: #111111;
+  --card: #ffffff;
+  --surface: #f1f1ef;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #ebeae6;
+  --secondary-foreground: #111111;
+  --brand: #d2b13b;
+  --brand-foreground: #0b0b0c;
+  /* Gold is too light for text on white (2:1); ink is the readable shade (5.3:1). */
+  --brand-ink: #7d6210;
+  --brand-soft: #faf4de;
+  --danger: #e5484d;
+  --muted: #f7f7f5;
+  --muted-foreground: #64625d;
+  --border: #e6e5e1;
+  --glow: #f4e7b6;
+  --cinema: #0b0b0c;
+  --radius: 1.25rem;
+
+  /* Division accents. PR & Marketing is the gold Think Mina brand and Media is TMM's logo blue;
+     Academy and Talent have no published identity yet, so they get distinct supporting colours. */
+  --agency: #d2b13b;
+  --agency-ink: #7d6210;
+  --agency-soft: #faf4de;
+  --media: #0b85d9;
+  --media-ink: #0663a6;
+  --media-soft: #e8f4fd;
+  --academy: #108a65;
+  --academy-ink: #0d7353;
+  --academy-soft: #ecfdf5;
+  --talent: #c8553d;
+  --talent-ink: #b63b29;
+  --talent-soft: #fdf1ee;
+
+  --accent: var(--brand);
+  --accent-foreground: var(--brand-foreground);
+  --accent-ink: var(--brand-ink);
+  --accent-soft: var(--brand-soft);
+}
+
+/* Any element (a page, a card, a nav link) can switch the accent by naming its division. */
+[data-division='agency'] {
+  --accent: var(--agency);
+  --accent-foreground: var(--brand-foreground);
+  --accent-ink: var(--agency-ink);
+  --accent-soft: var(--agency-soft);
+}
+[data-division='media'] {
+  --accent: var(--media);
+  --accent-foreground: #ffffff;
+  --accent-ink: var(--media-ink);
+  --accent-soft: var(--media-soft);
+}
+[data-division='academy'] {
+  --accent: var(--academy);
+  --accent-foreground: #ffffff;
+  --accent-ink: var(--academy-ink);
+  --accent-soft: var(--academy-soft);
+}
+[data-division='talent'] {
+  --accent: var(--talent);
+  --accent-foreground: #ffffff;
+  --accent-ink: var(--talent-ink);
+  --accent-soft: var(--talent-soft);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-danger: var(--danger);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-glow: var(--glow);
+  --color-cinema: var(--cinema);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --radius-lg: var(--radius);
+
+  /* Roboto throughout, as on brand-lab: light and regular weights carry the large headings. */
+  --font-display: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft:
+    0 1px 2px rgb(22 24 29 / 0.04), 0 8px 24px -8px rgb(22 24 29 / 0.12);
+}
+
+/* A faint wash behind the closing call to action; kept light so the page stays clean. */
+.hero-wash {
+  background:
+    radial-gradient(55% 75% at 50% 100%, var(--glow) 0%, transparent 70%),
+    linear-gradient(to bottom, var(--background), var(--muted));
+}
+
+/* Scroll reveal: in over 0.8s after an optional stagger, out quickly so it can replay. */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition:
+    opacity 0.4s ease-in,
+    transform 0.4s ease-in;
+}
+.reveal[data-visible] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s ease-out var(--reveal-delay, 0s),
+    transform 0.8s ease-out var(--reveal-delay, 0s);
+}
+
+/* The orbit rings spin; each badge spins back so its text stays level. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbit-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes badge-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes progress-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes pin-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Logo rows: two copies side by side scroll by half their width, so the loop is seamless. */
+.marquee-track {
+  animation: marquee var(--marquee-duration, 50s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  .marquee-clone {
+    display: none;
+  }
+  .reveal,
+  .reveal[data-visible] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .motion-pause {
+    animation-play-state: paused !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

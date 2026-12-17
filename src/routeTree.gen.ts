@@ -10,33 +10,170 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcademyRouteImport } from './routes/academy'
+import { Route as AgencyRouteImport } from './routes/agency'
+import { Route as MediaRouteImport } from './routes/media'
+import { Route as TalentRouteImport } from './routes/talent'
+import { Route as AcademyIndexRouteImport } from './routes/academy/index'
+import { Route as AcademyIndividualsRouteImport } from './routes/academy/individuals'
+import { Route as AcademyOrganisationsRouteImport } from './routes/academy/organisations'
+import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
+import { Route as TalentIndexRouteImport } from './routes/talent/index'
+import { Route as TalentEmployersRouteImport } from './routes/talent/employers'
+import { Route as TalentJobSeekersRouteImport } from './routes/talent/job-seekers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcademyRoute = AcademyRouteImport.update({
+  id: '/academy',
+  path: '/academy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgencyRoute = AgencyRouteImport.update({
+  id: '/agency',
+  path: '/agency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TalentRoute = TalentRouteImport.update({
+  id: '/talent',
+  path: '/talent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyIndexRoute = AcademyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AcademyRoute,
+} as any)
+const AcademyIndividualsRoute = AcademyIndividualsRouteImport.update({
+  id: '/individuals',
+  path: '/individuals',
+  getParentRoute: () => AcademyRoute,
+} as any)
+const AcademyOrganisationsRoute = AcademyOrganisationsRouteImport.update({
+  id: '/organisations',
+  path: '/organisations',
+  getParentRoute: () => AcademyRoute,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TalentIndexRoute = TalentIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TalentRoute,
+} as any)
+const TalentEmployersRoute = TalentEmployersRouteImport.update({
+  id: '/employers',
+  path: '/employers',
+  getParentRoute: () => TalentRoute,
+} as any)
+const TalentJobSeekersRoute = TalentJobSeekersRouteImport.update({
+  id: '/job-seekers',
+  path: '/job-seekers',
+  getParentRoute: () => TalentRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/academy': typeof AcademyRouteWithChildren
+  '/agency': typeof AgencyRoute
+  '/media': typeof MediaRoute
+  '/talent': typeof TalentRouteWithChildren
+  '/academy/individuals': typeof AcademyIndividualsRoute
+  '/academy/organisations': typeof AcademyOrganisationsRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/talent/employers': typeof TalentEmployersRoute
+  '/talent/job-seekers': typeof TalentJobSeekersRoute
+  '/academy/': typeof AcademyIndexRoute
+  '/talent/': typeof TalentIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agency': typeof AgencyRoute
+  '/media': typeof MediaRoute
+  '/academy/individuals': typeof AcademyIndividualsRoute
+  '/academy/organisations': typeof AcademyOrganisationsRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/talent/employers': typeof TalentEmployersRoute
+  '/talent/job-seekers': typeof TalentJobSeekersRoute
+  '/academy': typeof AcademyIndexRoute
+  '/talent': typeof TalentIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/academy': typeof AcademyRouteWithChildren
+  '/agency': typeof AgencyRoute
+  '/media': typeof MediaRoute
+  '/talent': typeof TalentRouteWithChildren
+  '/academy/individuals': typeof AcademyIndividualsRoute
+  '/academy/organisations': typeof AcademyOrganisationsRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/talent/employers': typeof TalentEmployersRoute
+  '/talent/job-seekers': typeof TalentJobSeekersRoute
+  '/academy/': typeof AcademyIndexRoute
+  '/talent/': typeof TalentIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/academy'
+    | '/agency'
+    | '/media'
+    | '/talent'
+    | '/academy/individuals'
+    | '/academy/organisations'
+    | '/services/$slug'
+    | '/talent/employers'
+    | '/talent/job-seekers'
+    | '/academy/'
+    | '/talent/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agency'
+    | '/media'
+    | '/academy/individuals'
+    | '/academy/organisations'
+    | '/services/$slug'
+    | '/talent/employers'
+    | '/talent/job-seekers'
+    | '/academy'
+    | '/talent'
+  id:
+    | '__root__'
+    | '/'
+    | '/academy'
+    | '/agency'
+    | '/media'
+    | '/talent'
+    | '/academy/individuals'
+    | '/academy/organisations'
+    | '/services/$slug'
+    | '/talent/employers'
+    | '/talent/job-seekers'
+    | '/academy/'
+    | '/talent/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcademyRoute: typeof AcademyRouteWithChildren
+  AgencyRoute: typeof AgencyRoute
+  MediaRoute: typeof MediaRoute
+  TalentRoute: typeof TalentRouteWithChildren
+  ServicesSlugRoute: typeof ServicesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +185,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/academy': {
+      id: '/academy'
+      path: '/academy'
+      fullPath: '/academy'
+      preLoaderRoute: typeof AcademyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agency': {
+      id: '/agency'
+      path: '/agency'
+      fullPath: '/agency'
+      preLoaderRoute: typeof AgencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talent': {
+      id: '/talent'
+      path: '/talent'
+      fullPath: '/talent'
+      preLoaderRoute: typeof TalentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/': {
+      id: '/academy/'
+      path: '/'
+      fullPath: '/academy/'
+      preLoaderRoute: typeof AcademyIndexRouteImport
+      parentRoute: typeof AcademyRoute
+    }
+    '/academy/individuals': {
+      id: '/academy/individuals'
+      path: '/individuals'
+      fullPath: '/academy/individuals'
+      preLoaderRoute: typeof AcademyIndividualsRouteImport
+      parentRoute: typeof AcademyRoute
+    }
+    '/academy/organisations': {
+      id: '/academy/organisations'
+      path: '/organisations'
+      fullPath: '/academy/organisations'
+      preLoaderRoute: typeof AcademyOrganisationsRouteImport
+      parentRoute: typeof AcademyRoute
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talent/': {
+      id: '/talent/'
+      path: '/'
+      fullPath: '/talent/'
+      preLoaderRoute: typeof TalentIndexRouteImport
+      parentRoute: typeof TalentRoute
+    }
+    '/talent/employers': {
+      id: '/talent/employers'
+      path: '/employers'
+      fullPath: '/talent/employers'
+      preLoaderRoute: typeof TalentEmployersRouteImport
+      parentRoute: typeof TalentRoute
+    }
+    '/talent/job-seekers': {
+      id: '/talent/job-seekers'
+      path: '/job-seekers'
+      fullPath: '/talent/job-seekers'
+      preLoaderRoute: typeof TalentJobSeekersRouteImport
+      parentRoute: typeof TalentRoute
+    }
   }
 }
 
+interface AcademyRouteChildren {
+  AcademyIndividualsRoute: typeof AcademyIndividualsRoute
+  AcademyOrganisationsRoute: typeof AcademyOrganisationsRoute
+  AcademyIndexRoute: typeof AcademyIndexRoute
+}
+
+const AcademyRouteChildren: AcademyRouteChildren = {
+  AcademyIndividualsRoute: AcademyIndividualsRoute,
+  AcademyOrganisationsRoute: AcademyOrganisationsRoute,
+  AcademyIndexRoute: AcademyIndexRoute,
+}
+
+const AcademyRouteWithChildren =
+  AcademyRoute._addFileChildren(AcademyRouteChildren)
+
+interface TalentRouteChildren {
+  TalentEmployersRoute: typeof TalentEmployersRoute
+  TalentJobSeekersRoute: typeof TalentJobSeekersRoute
+  TalentIndexRoute: typeof TalentIndexRoute
+}
+
+const TalentRouteChildren: TalentRouteChildren = {
+  TalentEmployersRoute: TalentEmployersRoute,
+  TalentJobSeekersRoute: TalentJobSeekersRoute,
+  TalentIndexRoute: TalentIndexRoute,
+}
+
+const TalentRouteWithChildren =
+  TalentRoute._addFileChildren(TalentRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcademyRoute: AcademyRouteWithChildren,
+  AgencyRoute: AgencyRoute,
+  MediaRoute: MediaRoute,
+  TalentRoute: TalentRouteWithChildren,
+  ServicesSlugRoute: ServicesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
