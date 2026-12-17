@@ -7,7 +7,13 @@ const capabilities: Array<Capability> = [
     order: 1,
     icon: 'megaphone',
     title: 'Public relations & reputation',
-    body: 'Media relations, press conferences, crisis communication, stakeholder engagement and executive visibility across print, radio, TV and digital.',
+    body: 'Media relations, press and reputation management across every channel.',
+    image: {
+      src: '/images/media/khadi-show.webp',
+      alt: 'Presenters interviewing guests on location for a Think Mina programme',
+      width: 600,
+      height: 600,
+    },
   },
   {
     id: 'go-to-market',
@@ -15,7 +21,13 @@ const capabilities: Array<Capability> = [
     order: 2,
     icon: 'trending-up',
     title: 'Go-to-market & product launches',
-    body: 'Market research, audience segmentation, grassroots activations and launch campaigns for local innovators and brands entering The Gambia.',
+    body: 'Research, positioning and launch campaigns for new products.',
+    image: {
+      src: '/images/divisions/agency-wave-campaign.webp',
+      alt: 'The Think Mina activation team in Wave shirts at a launch',
+      width: 1400,
+      height: 1050,
+    },
   },
   {
     id: 'digital',
@@ -23,7 +35,13 @@ const capabilities: Array<Capability> = [
     order: 3,
     icon: 'sparkles',
     title: 'Digital marketing & acquisition',
-    body: 'Social media management, content calendars, paid media, influencer partnerships and user-retention campaigns.',
+    body: 'Social media, paid campaigns and user-retention programmes.',
+    image: {
+      src: '/images/work/aps-money.webp',
+      alt: 'APS Money campaign artwork of a man sending money on his phone',
+      width: 548,
+      height: 672,
+    },
   },
   {
     id: 'events',
@@ -31,7 +49,13 @@ const capabilities: Array<Capability> = [
     order: 4,
     icon: 'calendar',
     title: 'Corporate events & activations',
-    body: 'Planning, venue branding, protocol and on-the-day running of summits, product unveilings, roadshows and stakeholder forums.',
+    body: 'Summits, product unveilings and activations, run end to end.',
+    image: {
+      src: '/images/media/street-show.webp',
+      alt: 'A Think Mina presenter interviewing a vendor at a street event',
+      width: 1200,
+      height: 900,
+    },
   },
   {
     id: 'commercials',

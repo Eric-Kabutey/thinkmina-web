@@ -8,6 +8,7 @@ import type { ReactNode } from 'react'
 type ConnectionNavigator = Navigator & { connection?: { saveData?: boolean } }
 
 // Server renders the poster only; the browser picks a size, or stays still for reduced motion and data saver.
+// Phones frame the 16:9 reel as a near-square band up top, so faces survive the crop above the copy.
 export function BackgroundVideo({
   id,
   className,
@@ -54,39 +55,42 @@ export function BackgroundVideo({
   return (
     <div
       id={id}
-      className={cn('relative overflow-hidden bg-foreground', className)}
+      className={cn('relative overflow-hidden bg-cinema', className)}
     >
-      {sources ? (
-        <video
-          ref={ref}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={reelCopy.poster}
-          aria-label={reelCopy.label}
-          className="absolute inset-0 size-full object-cover"
-        >
-          {sources.map((source) => (
-            <source key={source.src} src={source.src} type={source.type} />
-          ))}
-        </video>
-      ) : (
-        <img
-          src={reelCopy.poster}
-          alt={reelCopy.caption}
-          width={1280}
-          height={720}
-          fetchPriority="high"
-          className="absolute inset-0 size-full object-cover"
-        />
-      )}
+      <div className="absolute inset-x-0 top-0 h-[60%] sm:inset-0 sm:h-auto">
+        {sources ? (
+          <video
+            ref={ref}
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={reelCopy.poster}
+            aria-label={reelCopy.label}
+            className="absolute inset-0 size-full object-cover object-[50%_35%] sm:object-center"
+          >
+            {sources.map((source) => (
+              <source key={source.src} src={source.src} type={source.type} />
+            ))}
+          </video>
+        ) : (
+          <img
+            src={reelCopy.poster}
+            alt={reelCopy.caption}
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            className="absolute inset-0 size-full object-cover object-[50%_35%] sm:object-center"
+          />
+        )}
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-cinema to-transparent sm:hidden" />
+      </div>
       {children}
       <button
         type="button"
         onClick={toggle}
         aria-label={playing ? reelCopy.pause : reelCopy.play}
-        className="absolute right-4 bottom-4 z-10 grid size-10 place-items-center rounded-full bg-card/90 text-foreground shadow-soft backdrop-blur transition-colors hover:bg-card"
+        className="absolute top-20 right-4 z-10 grid size-10 sm:top-auto sm:bottom-4 place-items-center rounded-full bg-card/90 text-foreground shadow-soft backdrop-blur transition-colors hover:bg-card"
       >
         <Icon
           name={playing ? 'pause' : 'play'}

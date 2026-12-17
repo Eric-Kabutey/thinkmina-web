@@ -1,51 +1,49 @@
 import { contactFields } from '#/content/forms'
-import type { AudienceSwitchContent, HeaderNav } from '#/content/layout'
+import type { HeaderNav } from '#/content/layout'
 import type {
   ButtonLink,
   InquiryFormContent,
+  InquiryFormTab,
   PageSeo,
   TitledItem,
 } from '#/types'
 
-const audiences: AudienceSwitchContent = {
-  label: 'Talent & Staffing for',
-  options: [
-    { id: 'employers', label: 'Employers', href: '/talent/employers' },
-    { id: 'job-seekers', label: 'Job seekers', href: '/talent/job-seekers' },
-  ],
-}
-
-// ---- Employers --------------------------------------------------------------
-
-export const employersSeo: PageSeo = {
-  title: 'Recruitment & Staffing for Employers in The Gambia',
+export const talentSeo: PageSeo = {
+  title: 'Recruitment, Staffing & Jobs in The Gambia',
   description:
-    'Think Mina Talent & Staffing: recruitment, executive search, managed staffing and HR advisory for organisations in The Gambia.',
+    'Think Mina Talent & Staffing: recruitment, executive search and managed staffing for employers, and a talent pool for job seekers in The Gambia.',
   image: '/og/talent.png',
 }
 
-export const employersNav: HeaderNav = {
+export const talentNav: HeaderNav = {
   pill: 'Talent',
-  audiences,
   links: [
     { id: 'services', label: 'Solutions', href: '#services' },
     { id: 'process', label: 'How we hire', href: '#process' },
-    { id: 'hire', label: 'Contact', href: '#hire' },
+    { id: 'job-seekers', label: 'Job seekers', href: '#job-seekers' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
   ],
-  cta: { id: 'hire', label: 'Hire talent', href: '#hire', variant: 'primary' },
+  cta: {
+    id: 'hire',
+    label: 'Hire talent',
+    href: '#hire',
+    variant: 'primary',
+  },
 }
 
-export const employersHero = {
+export const talentHero = {
   image: {
     src: '/images/divisions/talent-team.webp',
     alt: 'The Think Mina team in branded blue shirts',
     width: 1280,
     height: 852,
   },
-  badge: 'Think Mina Talent & Staffing · Employers',
+  badge: 'Think Mina Talent & Staffing',
   title: 'The right people,',
   titleEnd: 'vetted and ready to deliver.',
-  body: 'Avoid costly hiring mistakes. We source, screen and manage strong professionals for corporate, technical and field roles in The Gambia.',
+  // Phones show this shorter line instead of the body.
+  summary: 'Vetted people for employers, real roles for job seekers.',
+  body: 'We source, screen and manage strong professionals for employers, and match job seekers with permanent, contract and project roles in The Gambia.',
   actions: [
     {
       id: 'hire',
@@ -54,9 +52,9 @@ export const employersHero = {
       variant: 'light',
     },
     {
-      id: 'services',
-      label: 'See our solutions',
-      href: '#services',
+      id: 'cv',
+      label: 'Send your CV',
+      href: '#cv',
       variant: 'outline-light',
     },
   ] satisfies Array<ButtonLink>,
@@ -89,12 +87,6 @@ export const employersStepsCopy = {
       body: 'You meet a short list of the best candidates, and we support onboarding through probation.',
     },
   ] satisfies Array<TitledItem>,
-}
-
-export const employersHireCopy = {
-  eyebrow: 'Employers',
-  title: 'Need to fill a critical role or deploy a field team?',
-  body: 'Tell us about the role and we will come back with a shortlist.',
 }
 
 export const talentHiringForm: InquiryFormContent = {
@@ -139,49 +131,8 @@ export const talentHiringForm: InquiryFormContent = {
   ],
 }
 
-// ---- Job seekers ------------------------------------------------------------
-
-export const jobSeekersSeo: PageSeo = {
-  title: 'Jobs & Career Opportunities in The Gambia',
-  description:
-    'Join the Think Mina talent pool to be matched with permanent, contract and project roles in finance, telecoms, NGOs, retail and corporate services.',
-  image: '/og/talent.png',
-}
-
-export const jobSeekersNav: HeaderNav = {
-  pill: 'Talent',
-  audiences,
-  links: [
-    { id: 'how', label: 'How it works', href: '#how' },
-    { id: 'cv', label: 'Send your CV', href: '#cv' },
-  ],
-  cta: { id: 'cv', label: 'Send your CV', href: '#cv', variant: 'primary' },
-}
-
-export const jobSeekersHero = {
-  image: {
-    src: '/images/divisions/talent-job-seekers.webp',
-    alt: 'Think Mina staff working together in the office',
-    width: 1400,
-    height: 815,
-  },
-  badge: 'Think Mina Talent & Staffing · Job seekers',
-  title: 'Advance your career',
-  titleEnd: 'with leading employers.',
-  body: 'Join our talent pool to be matched with permanent, contract and project roles in finance, telecoms, NGOs, retail and corporate services.',
-  actions: [
-    { id: 'cv', label: 'Send your CV', href: '#cv', variant: 'light' },
-    {
-      id: 'how',
-      label: 'How it works',
-      href: '#how',
-      variant: 'outline-light',
-    },
-  ] satisfies Array<ButtonLink>,
-}
-
 export const jobSeekersStepsCopy = {
-  eyebrow: 'How it works',
+  eyebrow: 'For job seekers',
   title: 'Three steps to your next role',
   steps: [
     {
@@ -200,12 +151,6 @@ export const jobSeekersStepsCopy = {
       body: 'We introduce you directly to hiring managers, not to an inbox that never replies.',
     },
   ] satisfies Array<TitledItem>,
-}
-
-export const jobSeekersCvCopy = {
-  eyebrow: 'Job seekers',
-  title: 'Looking for your next role?',
-  body: 'Send your CV to join the Think Mina talent pool.',
 }
 
 export const talentCvForm: InquiryFormContent = {
@@ -243,3 +188,15 @@ export const talentCvForm: InquiryFormContent = {
     },
   ],
 }
+
+export const talentContactCopy = {
+  eyebrow: 'Get in touch',
+  title: 'Hiring, or looking for your next role?',
+  body: 'Request a shortlist of vetted candidates, or send your CV to join the Think Mina talent pool.',
+  tabsLabel: 'I am',
+}
+
+export const talentFormTabs: Array<InquiryFormTab> = [
+  { id: 'hire', label: 'Hiring', form: talentHiringForm },
+  { id: 'cv', label: 'Looking for a role', form: talentCvForm },
+]

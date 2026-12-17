@@ -5,7 +5,13 @@
 import { SITE } from '#/constants/site'
 import type { SeoInput } from '#/types'
 
-export function seo({ title, description, path = '/', image, noIndex }: SeoInput = {}) {
+export function seo({
+  title,
+  description,
+  path = '/',
+  image,
+  noIndex,
+}: SeoInput = {}) {
   const fullTitle = title ? `${title} — ${SITE.name}` : SITE.defaultTitle
   const summary = description ?? SITE.description
   const url = new URL(path, SITE.url).toString()
@@ -15,7 +21,10 @@ export function seo({ title, description, path = '/', image, noIndex }: SeoInput
     meta: [
       { title: fullTitle },
       { name: 'description', content: summary },
-      { name: 'robots', content: noIndex ? 'noindex, nofollow' : 'index, follow' },
+      {
+        name: 'robots',
+        content: noIndex ? 'noindex, nofollow' : 'index, follow',
+      },
       { property: 'og:type', content: 'website' },
       { property: 'og:site_name', content: SITE.name },
       { property: 'og:locale', content: SITE.locale },
@@ -27,7 +36,9 @@ export function seo({ title, description, path = '/', image, noIndex }: SeoInput
       { name: 'twitter:title', content: fullTitle },
       { name: 'twitter:description', content: summary },
       { name: 'twitter:image', content: imageUrl },
-      ...(SITE.twitter ? [{ name: 'twitter:creator', content: SITE.twitter }] : []),
+      ...(SITE.twitter
+        ? [{ name: 'twitter:creator', content: SITE.twitter }]
+        : []),
     ],
     links: [{ rel: 'canonical', href: url }],
   }

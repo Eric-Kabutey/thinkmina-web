@@ -227,3 +227,11 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Brand-lab's scroll-lit headings: each letter darkens as --progress passes its --start.
+   --span is how much progress one letter takes (about five letters' worth of the title). */
+.lit-char {
+  opacity: calc(
+    0.28 + 0.72 * clamp(0, (var(--progress, 0) - var(--start)) / var(--span), 1)
+  );
+}

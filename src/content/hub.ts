@@ -10,6 +10,8 @@ export const hubSeo: PageSeo = {
 export const heroCopy = {
   badge: 'Think Mina Group · Bijilo, The Gambia',
   title: ['One group.', 'Four engines for growth.'],
+  // Phones show this shorter line instead of the body.
+  summary: 'PR, media, training and recruitment under one roof.',
   body: 'Think Mina unites public relations, media production, workforce training and recruitment under one roof, helping organisations launch, scale and lead in The Gambia.',
   actions: [
     {
@@ -107,6 +109,35 @@ export const storyCopy = {
   ],
   ceoEyebrow: 'A word from our CEO',
   photoPending: 'Photo coming soon',
+}
+
+// Title and body are the client's own words from the old homepage.
+export const workCopy = {
+  eyebrow: 'Our work',
+  title: 'Some of our recent projects',
+  body: 'At Think Mina, we pride ourselves on delivering exceptional results for our diverse clientele, from market penetration to user retention and launch strategy.',
+  label: 'Recent projects',
+  cta: {
+    id: 'start',
+    label: 'Start a project',
+    href: '/#contact',
+    variant: 'primary',
+  } satisfies ButtonLink,
+}
+
+export const pricingCopy = {
+  eyebrow: 'Packages',
+  title: 'A starting point for every division',
+  body: 'Every engagement is scoped to your goals, so we quote each project. Pick the package closest to what you need and we will tailor it.',
+  tabsLabel: 'Packages by division',
+  customQuote: 'Custom quote',
+  includes: 'What is included',
+  featured: 'Most complete',
+  cta: 'Get a quote',
+  // Becomes the WhatsApp message; package and division names are appended.
+  message: 'Hello Think Mina, I would like a quote for the',
+  note: 'Not sure which package fits?',
+  noteLink: { id: 'contact', label: 'Talk to us', href: '/#contact' },
 }
 
 export const testimonialsCopy = {

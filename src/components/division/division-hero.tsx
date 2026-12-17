@@ -21,6 +21,8 @@ interface DivisionHeroProps {
   title: string
   titleEnd?: string
   body: string
+  // Shorter line shown on phones in place of the body.
+  summary?: string
   actions?: Array<ButtonLinkProps>
   image?: PhotoProps
   // Media keeps its full-bleed reel; photo pages use the coming-soon backdrop.
@@ -34,6 +36,7 @@ export function DivisionHero({
   title,
   titleEnd,
   body,
+  summary,
   actions = [],
   image,
   video,
@@ -49,12 +52,12 @@ export function DivisionHero({
     : []
 
   const content = (
-    <Container className="relative flex flex-col items-center pt-36 pb-20 text-center text-white sm:pt-40 sm:pb-24">
-      <Reveal>
+    <Container className="relative flex flex-col items-start pt-36 pb-12 text-left text-white sm:items-center sm:pt-40 sm:pb-24 sm:text-center">
+      <Reveal className="max-sm:hidden">
         <HeroBadge>{badge}</HeroBadge>
       </Reveal>
       <Reveal delay={0.1}>
-        <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] font-normal tracking-tight text-balance sm:text-6xl lg:text-7xl">
+        <h1 className="max-w-4xl font-display text-[2.6rem] leading-[1.08] sm:mt-6 sm:text-6xl sm:leading-[1.02] font-normal tracking-tight text-balance sm:text-6xl lg:text-7xl">
           <span className="block">{title}</span>
           {titleEnd && (
             <span className="block font-light text-white/90">{titleEnd}</span>
@@ -62,30 +65,45 @@ export function DivisionHero({
         </h1>
       </Reveal>
       <Reveal delay={0.2}>
-        <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
-          {body}
+        <p className="mt-4 max-w-xl text-lg leading-snug text-white/65 sm:mx-auto sm:mt-6 sm:leading-relaxed sm:text-white/75">
+          {summary ? (
+            <>
+              <span className="sm:hidden">{summary}</span>
+              <span className="max-sm:hidden">{body}</span>
+            </>
+          ) : (
+            body
+          )}
         </p>
       </Reveal>
       {actions.length > 0 && (
-        <Reveal delay={0.3} className="flex w-full justify-center">
-          <HeroActions actions={actions} />
+        <Reveal
+          delay={0.3}
+          className="max-sm:order-last sm:flex sm:w-full sm:justify-center"
+        >
+          <HeroActions actions={actions} compact />
         </Reveal>
       )}
       {chips.length > 0 && (
-        <Reveal delay={0.4}>
-          <HeroChips title={divisionHeroCopy.highlights} items={chips} />
+        <Reveal delay={0.4} className="w-full sm:w-auto">
+          <HeroChips
+            title={divisionHeroCopy.highlights}
+            items={chips}
+            compact
+          />
         </Reveal>
       )}
     </Container>
   )
 
-  const shell = '-mt-16 flex min-h-[80svh] items-center'
+  // Phones sit the copy at the bottom so the photo or reel shows above it.
+  const shell = '-mt-16 flex min-h-[80svh] items-end sm:items-center'
 
   if (video) {
     return (
       <BackgroundVideo id={HERO_ID} className={shell}>
-        <span className="pointer-events-none absolute inset-0 bg-cinema/60" />
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-cinema/70 to-transparent" />
+        <span className="pointer-events-none absolute inset-0 bg-cinema/25 sm:bg-cinema/60" />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-cinema/70 to-transparent max-sm:hidden" />
         {content}
       </BackgroundVideo>
     )

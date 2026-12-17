@@ -1,28 +1,75 @@
-import { Outlet, createFileRoute, useLocation } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
+import { CohortsList } from '#/components/academy/cohorts-list'
 import { ComingSoon } from '#/components/coming-soon/coming-soon'
+import { CapabilityGrid } from '#/components/division/capability-grid'
+import { ConversionBlock } from '#/components/division/conversion-block'
+import { DeskPhones } from '#/components/division/desk-phones'
+import { DivisionHero } from '#/components/division/division-hero'
+import { ReasonsList } from '#/components/division/reasons-list'
+import { InquiryFormTabs } from '#/components/forms/inquiry-form-tabs'
 import { DivisionLayout } from '#/components/layout/division-layout'
 import { FEATURES } from '#/constants/features'
+import {
+  academyEnrolCopy,
+  academyFormTabs,
+  academyHero,
+  academyNav,
+  academyReasonsCopy,
+  academySeo,
+  individualsProgrammesCopy,
+  organisationsProgrammesCopy,
+} from '#/content/academy'
+import { footerCopy } from '#/content/layout'
 import { capabilitiesQueryOptions } from '#/hooks/queries/capabilities.query'
-import { individualsNav, organisationsNav } from '#/content/academy'
+import { cohortsQueryOptions } from '#/hooks/queries/cohorts.query'
+import { comingSoonHead } from '#/lib/coming-soon-head'
+import { seo } from '#/lib/seo'
 
-// Layout for both audience pages, so the header (and its switch) stays mounted between them.
+// Individuals and organisations share one page, each with its own section and form tab.
 export const Route = createFileRoute('/academy')({
-  // Coming soon lists this division's services, so load them for every child page.
   loader: ({ context: { queryClient } }) =>
-    queryClient.ensureQueryData(capabilitiesQueryOptions('academy')),
-  component: AcademyLayout,
+    Promise.all([
+      queryClient.ensureQueryData(capabilitiesQueryOptions('academy')),
+      queryClient.ensureQueryData(cohortsQueryOptions()),
+    ]),
+  head: () =>
+    FEATURES.divisions
+      ? seo({ ...academySeo, path: '/academy' })
+      : comingSoonHead('academy', '/academy'),
+  component: FEATURES.divisions ? AcademyPage : ComingSoonPage,
 })
 
-function AcademyLayout() {
-  const { pathname } = useLocation()
-  if (!FEATURES.divisions) return <ComingSoon slug="academy" />
-  const nav = pathname.startsWith('/academy/organisations')
-    ? organisationsNav
-    : individualsNav
+function AcademyPage() {
+  const { tabsLabel, ...enrolHeading } = academyEnrolCopy
 
   return (
-    <DivisionLayout slug="academy" nav={nav}>
-      <Outlet />
+    <DivisionLayout slug="academy" nav={academyNav}>
+      <DivisionHero {...academyHero} highlights={{ slug: 'academy' }} />
+      <CapabilityGrid
+        slug="academy"
+        group="individuals"
+        id="individuals"
+        {...individualsProgrammesCopy}
+      />
+      <CohortsList />
+      <CapabilityGrid
+        slug="academy"
+        group="employers"
+        id="organisations"
+        {...organisationsProgrammesCopy}
+      />
+      <ReasonsList id="why" {...academyReasonsCopy} />
+      <ConversionBlock
+        id="enrol"
+        {...enrolHeading}
+        aside={<DeskPhones lineId="general" title={footerCopy.callTitle} />}
+      >
+        <InquiryFormTabs label={tabsLabel} tabs={academyFormTabs} />
+      </ConversionBlock>
     </DivisionLayout>
   )
+}
+
+function ComingSoonPage() {
+  return <ComingSoon slug="academy" />
 }

@@ -18,17 +18,17 @@ export function HomeHero() {
   return (
     <BackgroundVideo
       id={HERO_ID}
-      className="-mt-16 flex min-h-[calc(100svh-2.25rem)] items-center"
+      className="-mt-16 flex min-h-[80svh] items-end sm:items-center"
     >
-      <span className="pointer-events-none absolute inset-0 bg-cinema/60" />
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-cinema/70 to-transparent" />
+      <span className="pointer-events-none absolute inset-0 bg-cinema/25 sm:bg-cinema/60" />
+      <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-cinema/70 to-transparent max-sm:hidden" />
       <HeroOrbits />
-      <Container className="relative flex flex-col items-center pt-40 pb-24 text-center text-white sm:pt-44 sm:pb-32">
-        <Reveal>
+      <Container className="relative flex flex-col items-start pt-40 pb-12 text-left text-white sm:items-center sm:pt-44 sm:pb-32 sm:text-center">
+        <Reveal className="max-sm:hidden">
           <HeroBadge>{heroCopy.badge}</HeroBadge>
         </Reveal>
         <Reveal delay={0.1}>
-          <h1 className="mt-6 font-display text-5xl leading-[0.98] font-normal tracking-tight sm:text-7xl lg:text-[5.5rem]">
+          <h1 className="font-display text-[2.6rem] leading-[1.08] sm:mt-6 sm:text-7xl sm:leading-[0.98] font-normal tracking-tight sm:text-7xl lg:text-[5.5rem]">
             {heroCopy.title.map((line, index) => (
               <span
                 key={line}
@@ -40,17 +40,22 @@ export function HomeHero() {
           </h1>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg">
-            {heroCopy.body}
+          <p className="mt-4 max-w-lg text-lg leading-snug text-white/65 sm:mx-auto sm:mt-6 sm:leading-relaxed sm:text-white/80">
+            <span className="sm:hidden">{heroCopy.summary}</span>
+            <span className="max-sm:hidden">{heroCopy.body}</span>
           </p>
         </Reveal>
-        <Reveal delay={0.3} className="flex w-full justify-center">
-          <HeroActions actions={heroCopy.actions} />
+        <Reveal
+          delay={0.3}
+          className="max-sm:order-last sm:flex sm:w-full sm:justify-center"
+        >
+          <HeroActions actions={heroCopy.actions} compact />
         </Reveal>
         {divisions.length > 0 && (
-          <Reveal delay={0.4}>
+          <Reveal delay={0.4} className="w-full sm:w-auto">
             <HeroChips
               title={heroCopy.divisionsTitle}
+              compact
               items={divisions.map((division) => ({
                 id: division.id,
                 label: division.shortName,

@@ -1,28 +1,59 @@
-import { Outlet, createFileRoute, useLocation } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { ComingSoon } from '#/components/coming-soon/coming-soon'
+import { CapabilityGrid } from '#/components/division/capability-grid'
+import { ConversionBlock } from '#/components/division/conversion-block'
+import { DeskPhones } from '#/components/division/desk-phones'
+import { DivisionHero } from '#/components/division/division-hero'
+import { StepsList } from '#/components/division/steps-list'
+import { InquiryFormTabs } from '#/components/forms/inquiry-form-tabs'
 import { DivisionLayout } from '#/components/layout/division-layout'
 import { FEATURES } from '#/constants/features'
+import { footerCopy } from '#/content/layout'
+import {
+  employersCapabilitiesCopy,
+  employersStepsCopy,
+  jobSeekersStepsCopy,
+  talentContactCopy,
+  talentFormTabs,
+  talentHero,
+  talentNav,
+  talentSeo,
+} from '#/content/talent'
 import { capabilitiesQueryOptions } from '#/hooks/queries/capabilities.query'
-import { employersNav, jobSeekersNav } from '#/content/talent'
+import { comingSoonHead } from '#/lib/coming-soon-head'
+import { seo } from '#/lib/seo'
 
-// Layout for both audience pages, so the header (and its switch) stays mounted between them.
+// Employers and job seekers share one page; the contact form has a tab for each.
 export const Route = createFileRoute('/talent')({
-  // Coming soon lists this division's services, so load them for every child page.
   loader: ({ context: { queryClient } }) =>
     queryClient.ensureQueryData(capabilitiesQueryOptions('talent')),
-  component: TalentLayout,
+  head: () =>
+    FEATURES.divisions
+      ? seo({ ...talentSeo, path: '/talent' })
+      : comingSoonHead('talent', '/talent'),
+  component: FEATURES.divisions ? TalentPage : ComingSoonPage,
 })
 
-function TalentLayout() {
-  const { pathname } = useLocation()
-  if (!FEATURES.divisions) return <ComingSoon slug="talent" />
-  const nav = pathname.startsWith('/talent/job-seekers')
-    ? jobSeekersNav
-    : employersNav
+function TalentPage() {
+  const { tabsLabel, ...contactHeading } = talentContactCopy
 
   return (
-    <DivisionLayout slug="talent" nav={nav}>
-      <Outlet />
+    <DivisionLayout slug="talent" nav={talentNav}>
+      <DivisionHero {...talentHero} highlights={{ slug: 'talent' }} />
+      <CapabilityGrid slug="talent" {...employersCapabilitiesCopy} />
+      <StepsList id="process" {...employersStepsCopy} />
+      <StepsList id="job-seekers" muted={false} {...jobSeekersStepsCopy} />
+      <ConversionBlock
+        id="contact"
+        {...contactHeading}
+        aside={<DeskPhones lineId="general" title={footerCopy.callTitle} />}
+      >
+        <InquiryFormTabs label={tabsLabel} tabs={talentFormTabs} />
+      </ConversionBlock>
     </DivisionLayout>
   )
+}
+
+function ComingSoonPage() {
+  return <ComingSoon slug="talent" />
 }

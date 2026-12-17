@@ -6,15 +6,15 @@ export const ecosystemCopy = {
   navLabel: 'Think Mina divisions',
 }
 
-// Divisions with two audiences show a switch in the header that links between their pages.
-export interface AudienceSwitchContent {
+// Sister divisions (PR & Marketing, Media) show a switch in the header that links between them.
+export interface DivisionSwitchContent {
   label: string
   options: Array<LinkItem>
 }
 
 export interface HeaderNav {
   pill?: string
-  audiences?: AudienceSwitchContent
+  divisionSwitch?: DivisionSwitchContent
   links: Array<LinkItem>
   cta: ButtonLink
 }
@@ -22,8 +22,9 @@ export interface HeaderNav {
 export const hubNav: HeaderNav = {
   links: [
     { id: 'divisions', label: 'Our divisions', href: '/#divisions' },
-    { id: 'clients', label: 'Clients', href: '/#clients' },
+    { id: 'work', label: 'Our work', href: '/#work' },
     { id: 'about', label: 'Leadership', href: '/#about' },
+    { id: 'team', label: 'Our team', href: '/team' },
     { id: 'contact', label: 'Contact', href: '/#contact' },
   ],
   cta: {
@@ -32,6 +33,14 @@ export const hubNav: HeaderNav = {
     href: '/#contact',
     variant: 'primary',
   },
+}
+
+export const agencyMediaSwitch: DivisionSwitchContent = {
+  label: 'Switch division',
+  options: [
+    { id: 'agency', label: 'PR & Marketing', href: '/agency' },
+    { id: 'media', label: 'Media', href: '/media' },
+  ],
 }
 
 export const headerCopy = {
@@ -47,7 +56,10 @@ export const footerCopy = {
   companyTitle: 'Company',
   company: [
     { id: 'about', label: 'Leadership', href: '/#about' },
+    { id: 'team', label: 'Our team', href: '/team' },
+    { id: 'work', label: 'Our work', href: '/#work' },
     { id: 'clients', label: 'Clients', href: '/#clients' },
+    { id: 'pricing', label: 'Packages', href: '/#pricing' },
     { id: 'testimonials', label: 'Testimonials', href: '/#testimonials' },
     { id: 'contact', label: 'Contact', href: '/#contact' },
   ] satisfies Array<LinkItem>,

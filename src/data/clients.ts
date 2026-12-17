@@ -4,6 +4,8 @@ import type { Client } from '#/types'
 const clients: Array<Client> = [
   {
     id: 'wave',
+    partnerId: 'wave',
+    services: ['Market penetration', 'User retention'],
     order: 1,
     name: 'Wave Mobile Money',
     sector: 'Mobile money',
@@ -18,6 +20,8 @@ const clients: Array<Client> = [
   },
   {
     id: 'aps-money',
+    partnerId: 'aps-wallet',
+    services: ['Market presence', 'User retention'],
     order: 2,
     name: 'APS Money',
     sector: 'Money transfer',
@@ -31,6 +35,8 @@ const clients: Array<Client> = [
   },
   {
     id: 'opticalia',
+    partnerId: 'opticalia',
+    services: ['Launch strategy', 'Public relations'],
     order: 3,
     name: 'Opticalia',
     sector: 'Eye care',

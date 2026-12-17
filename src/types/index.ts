@@ -83,6 +83,19 @@ export interface Division {
   enterLabel: string
 }
 
+export interface PricingPackage {
+  id: string
+  division: DivisionSlug
+  order: number
+  name: string
+  audience: string
+  // Null until the client confirms a figure; the card then shows the quote label.
+  price: string | null
+  unit: string
+  features: Array<string>
+  featured?: boolean
+}
+
 export interface Capability {
   id: string
   division: DivisionSlug
@@ -92,6 +105,15 @@ export interface Capability {
   icon: IconName
   title: string
   body: string
+  // Shown on the PR & Marketing service cards.
+  image?: Photo
+}
+
+export interface BeliefSlide {
+  id: string
+  title: string
+  points: Array<string>
+  image: Photo
 }
 
 export interface Photo {
@@ -113,6 +135,10 @@ export interface Client {
   sector: string
   // From the old site's "recent projects"; clients without one show only their name.
   caseStudy?: string
+  // What the work covered, worded after the old site's "recent projects" intro.
+  services?: Array<string>
+  // Links to the partner record so the work section can reuse its logo.
+  partnerId?: string
   image?: Photo
 }
 
@@ -150,6 +176,18 @@ export interface Leader {
   role: string
   image: Photo | null
   quote: string
+}
+
+export type TeamGroupId =
+  'leadership' | 'operations' | 'marketing' | 'production'
+
+export interface TeamMember {
+  id: string
+  name: string
+  role: string
+  group: TeamGroupId
+  image: Photo | null
+  order: number
 }
 
 export interface PhoneLine {
@@ -219,6 +257,13 @@ export interface InquiryFormContent {
   line: string
   fields: Array<FormField>
   note?: string
+}
+
+// One page can carry two forms (Academy, Talent); its id doubles as the link anchor.
+export interface InquiryFormTab {
+  id: string
+  label: string
+  form: InquiryFormContent
 }
 
 export interface OrbitBadge {

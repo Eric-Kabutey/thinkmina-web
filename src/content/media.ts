@@ -1,4 +1,5 @@
 import { contactFields } from '#/content/forms'
+import { agencyMediaSwitch } from '#/content/layout'
 import type { HeaderNav } from '#/content/layout'
 import type {
   ButtonLink,
@@ -16,6 +17,7 @@ export const mediaSeo: PageSeo = {
 
 export const mediaNav: HeaderNav = {
   pill: 'Media',
+  divisionSwitch: agencyMediaSwitch,
   links: [
     { id: 'services', label: 'Production', href: '#services' },
     { id: 'work', label: 'Our work', href: '#work' },
@@ -34,6 +36,8 @@ export const mediaHero = {
   badge: 'Think Mina Media (TMM)',
   title: 'Visual storytelling',
   titleEnd: 'that moves audiences.',
+  // Phones show this shorter line instead of the body.
+  summary: 'Broadcast-ready film, from commercials to live events.',
   body: 'From TV commercials and documentaries to multi-camera live coverage, TMM produces broadcast-ready work grounded in West African storytelling.',
   actions: [
     {

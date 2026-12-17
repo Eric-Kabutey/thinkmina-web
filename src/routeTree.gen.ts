@@ -13,14 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AcademyRouteImport } from './routes/academy'
 import { Route as AgencyRouteImport } from './routes/agency'
 import { Route as MediaRouteImport } from './routes/media'
+import { Route as MeetOutTeamRouteImport } from './routes/meet-out-team'
 import { Route as TalentRouteImport } from './routes/talent'
-import { Route as AcademyIndexRouteImport } from './routes/academy/index'
-import { Route as AcademyIndividualsRouteImport } from './routes/academy/individuals'
-import { Route as AcademyOrganisationsRouteImport } from './routes/academy/organisations'
+import { Route as TeamRouteImport } from './routes/team'
+import { Route as AcademyAudienceRouteImport } from './routes/academy_.$audience'
 import { Route as ServicesSlugRouteImport } from './routes/services/$slug'
-import { Route as TalentIndexRouteImport } from './routes/talent/index'
-import { Route as TalentEmployersRouteImport } from './routes/talent/employers'
-import { Route as TalentJobSeekersRouteImport } from './routes/talent/job-seekers'
+import { Route as TalentAudienceRouteImport } from './routes/talent_.$audience'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -42,87 +40,73 @@ const MediaRoute = MediaRouteImport.update({
   path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MeetOutTeamRoute = MeetOutTeamRouteImport.update({
+  id: '/meet-out-team',
+  path: '/meet-out-team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TalentRoute = TalentRouteImport.update({
   id: '/talent',
   path: '/talent',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AcademyIndexRoute = AcademyIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AcademyRoute,
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AcademyIndividualsRoute = AcademyIndividualsRouteImport.update({
-  id: '/individuals',
-  path: '/individuals',
-  getParentRoute: () => AcademyRoute,
-} as any)
-const AcademyOrganisationsRoute = AcademyOrganisationsRouteImport.update({
-  id: '/organisations',
-  path: '/organisations',
-  getParentRoute: () => AcademyRoute,
+const AcademyAudienceRoute = AcademyAudienceRouteImport.update({
+  id: '/academy_/$audience',
+  path: '/academy/$audience',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TalentIndexRoute = TalentIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => TalentRoute,
-} as any)
-const TalentEmployersRoute = TalentEmployersRouteImport.update({
-  id: '/employers',
-  path: '/employers',
-  getParentRoute: () => TalentRoute,
-} as any)
-const TalentJobSeekersRoute = TalentJobSeekersRouteImport.update({
-  id: '/job-seekers',
-  path: '/job-seekers',
-  getParentRoute: () => TalentRoute,
+const TalentAudienceRoute = TalentAudienceRouteImport.update({
+  id: '/talent_/$audience',
+  path: '/talent/$audience',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/academy': typeof AcademyRouteWithChildren
+  '/academy': typeof AcademyRoute
   '/agency': typeof AgencyRoute
   '/media': typeof MediaRoute
-  '/talent': typeof TalentRouteWithChildren
-  '/academy/individuals': typeof AcademyIndividualsRoute
-  '/academy/organisations': typeof AcademyOrganisationsRoute
+  '/meet-out-team': typeof MeetOutTeamRoute
+  '/talent': typeof TalentRoute
+  '/team': typeof TeamRoute
+  '/academy/$audience': typeof AcademyAudienceRoute
   '/services/$slug': typeof ServicesSlugRoute
-  '/talent/employers': typeof TalentEmployersRoute
-  '/talent/job-seekers': typeof TalentJobSeekersRoute
-  '/academy/': typeof AcademyIndexRoute
-  '/talent/': typeof TalentIndexRoute
+  '/talent/$audience': typeof TalentAudienceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/academy': typeof AcademyRoute
   '/agency': typeof AgencyRoute
   '/media': typeof MediaRoute
-  '/academy/individuals': typeof AcademyIndividualsRoute
-  '/academy/organisations': typeof AcademyOrganisationsRoute
+  '/meet-out-team': typeof MeetOutTeamRoute
+  '/talent': typeof TalentRoute
+  '/team': typeof TeamRoute
+  '/academy/$audience': typeof AcademyAudienceRoute
   '/services/$slug': typeof ServicesSlugRoute
-  '/talent/employers': typeof TalentEmployersRoute
-  '/talent/job-seekers': typeof TalentJobSeekersRoute
-  '/academy': typeof AcademyIndexRoute
-  '/talent': typeof TalentIndexRoute
+  '/talent/$audience': typeof TalentAudienceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/academy': typeof AcademyRouteWithChildren
+  '/academy': typeof AcademyRoute
   '/agency': typeof AgencyRoute
   '/media': typeof MediaRoute
-  '/talent': typeof TalentRouteWithChildren
-  '/academy/individuals': typeof AcademyIndividualsRoute
-  '/academy/organisations': typeof AcademyOrganisationsRoute
+  '/meet-out-team': typeof MeetOutTeamRoute
+  '/talent': typeof TalentRoute
+  '/team': typeof TeamRoute
+  '/academy_/$audience': typeof AcademyAudienceRoute
   '/services/$slug': typeof ServicesSlugRoute
-  '/talent/employers': typeof TalentEmployersRoute
-  '/talent/job-seekers': typeof TalentJobSeekersRoute
-  '/academy/': typeof AcademyIndexRoute
-  '/talent/': typeof TalentIndexRoute
+  '/talent_/$audience': typeof TalentAudienceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -131,49 +115,49 @@ export interface FileRouteTypes {
     | '/academy'
     | '/agency'
     | '/media'
+    | '/meet-out-team'
     | '/talent'
-    | '/academy/individuals'
-    | '/academy/organisations'
+    | '/team'
+    | '/academy/$audience'
     | '/services/$slug'
-    | '/talent/employers'
-    | '/talent/job-seekers'
-    | '/academy/'
-    | '/talent/'
+    | '/talent/$audience'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/academy'
     | '/agency'
     | '/media'
-    | '/academy/individuals'
-    | '/academy/organisations'
-    | '/services/$slug'
-    | '/talent/employers'
-    | '/talent/job-seekers'
-    | '/academy'
+    | '/meet-out-team'
     | '/talent'
+    | '/team'
+    | '/academy/$audience'
+    | '/services/$slug'
+    | '/talent/$audience'
   id:
     | '__root__'
     | '/'
     | '/academy'
     | '/agency'
     | '/media'
+    | '/meet-out-team'
     | '/talent'
-    | '/academy/individuals'
-    | '/academy/organisations'
+    | '/team'
+    | '/academy_/$audience'
     | '/services/$slug'
-    | '/talent/employers'
-    | '/talent/job-seekers'
-    | '/academy/'
-    | '/talent/'
+    | '/talent_/$audience'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AcademyRoute: typeof AcademyRouteWithChildren
+  AcademyRoute: typeof AcademyRoute
   AgencyRoute: typeof AgencyRoute
   MediaRoute: typeof MediaRoute
-  TalentRoute: typeof TalentRouteWithChildren
+  MeetOutTeamRoute: typeof MeetOutTeamRoute
+  TalentRoute: typeof TalentRoute
+  TeamRoute: typeof TeamRoute
+  AcademyAudienceRoute: typeof AcademyAudienceRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  TalentAudienceRoute: typeof TalentAudienceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -206,6 +190,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/meet-out-team': {
+      id: '/meet-out-team'
+      path: '/meet-out-team'
+      fullPath: '/meet-out-team'
+      preLoaderRoute: typeof MeetOutTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/talent': {
       id: '/talent'
       path: '/talent'
@@ -213,26 +204,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TalentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/academy/': {
-      id: '/academy/'
-      path: '/'
-      fullPath: '/academy/'
-      preLoaderRoute: typeof AcademyIndexRouteImport
-      parentRoute: typeof AcademyRoute
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/academy/individuals': {
-      id: '/academy/individuals'
-      path: '/individuals'
-      fullPath: '/academy/individuals'
-      preLoaderRoute: typeof AcademyIndividualsRouteImport
-      parentRoute: typeof AcademyRoute
-    }
-    '/academy/organisations': {
-      id: '/academy/organisations'
-      path: '/organisations'
-      fullPath: '/academy/organisations'
-      preLoaderRoute: typeof AcademyOrganisationsRouteImport
-      parentRoute: typeof AcademyRoute
+    '/academy_/$audience': {
+      id: '/academy_/$audience'
+      path: '/academy/$audience'
+      fullPath: '/academy/$audience'
+      preLoaderRoute: typeof AcademyAudienceRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/services/$slug': {
       id: '/services/$slug'
@@ -241,67 +225,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/talent/': {
-      id: '/talent/'
-      path: '/'
-      fullPath: '/talent/'
-      preLoaderRoute: typeof TalentIndexRouteImport
-      parentRoute: typeof TalentRoute
-    }
-    '/talent/employers': {
-      id: '/talent/employers'
-      path: '/employers'
-      fullPath: '/talent/employers'
-      preLoaderRoute: typeof TalentEmployersRouteImport
-      parentRoute: typeof TalentRoute
-    }
-    '/talent/job-seekers': {
-      id: '/talent/job-seekers'
-      path: '/job-seekers'
-      fullPath: '/talent/job-seekers'
-      preLoaderRoute: typeof TalentJobSeekersRouteImport
-      parentRoute: typeof TalentRoute
+    '/talent_/$audience': {
+      id: '/talent_/$audience'
+      path: '/talent/$audience'
+      fullPath: '/talent/$audience'
+      preLoaderRoute: typeof TalentAudienceRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AcademyRouteChildren {
-  AcademyIndividualsRoute: typeof AcademyIndividualsRoute
-  AcademyOrganisationsRoute: typeof AcademyOrganisationsRoute
-  AcademyIndexRoute: typeof AcademyIndexRoute
-}
-
-const AcademyRouteChildren: AcademyRouteChildren = {
-  AcademyIndividualsRoute: AcademyIndividualsRoute,
-  AcademyOrganisationsRoute: AcademyOrganisationsRoute,
-  AcademyIndexRoute: AcademyIndexRoute,
-}
-
-const AcademyRouteWithChildren =
-  AcademyRoute._addFileChildren(AcademyRouteChildren)
-
-interface TalentRouteChildren {
-  TalentEmployersRoute: typeof TalentEmployersRoute
-  TalentJobSeekersRoute: typeof TalentJobSeekersRoute
-  TalentIndexRoute: typeof TalentIndexRoute
-}
-
-const TalentRouteChildren: TalentRouteChildren = {
-  TalentEmployersRoute: TalentEmployersRoute,
-  TalentJobSeekersRoute: TalentJobSeekersRoute,
-  TalentIndexRoute: TalentIndexRoute,
-}
-
-const TalentRouteWithChildren =
-  TalentRoute._addFileChildren(TalentRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AcademyRoute: AcademyRouteWithChildren,
+  AcademyRoute: AcademyRoute,
   AgencyRoute: AgencyRoute,
   MediaRoute: MediaRoute,
-  TalentRoute: TalentRouteWithChildren,
+  MeetOutTeamRoute: MeetOutTeamRoute,
+  TalentRoute: TalentRoute,
+  TeamRoute: TeamRoute,
+  AcademyAudienceRoute: AcademyAudienceRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  TalentAudienceRoute: TalentAudienceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

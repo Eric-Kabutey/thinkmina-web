@@ -1,6 +1,8 @@
 import { contactFields } from '#/content/forms'
+import { agencyMediaSwitch } from '#/content/layout'
 import type { HeaderNav } from '#/content/layout'
 import type {
+  BeliefSlide,
   ButtonLink,
   InquiryFormContent,
   PageSeo,
@@ -16,10 +18,11 @@ export const agencySeo: PageSeo = {
 
 export const agencyNav: HeaderNav = {
   pill: 'Agency',
+  divisionSwitch: agencyMediaSwitch,
   links: [
     { id: 'services', label: 'Services', href: '#services' },
-    { id: 'approach', label: 'Approach', href: '#approach' },
-    { id: 'work', label: 'Track record', href: '#work' },
+    { id: 'process', label: 'How it works', href: '#process' },
+    { id: 'packages', label: 'Packages', href: '#packages' },
     { id: 'contact', label: 'Contact', href: '#proposal' },
   ],
   cta: {
@@ -40,6 +43,8 @@ export const agencyHero = {
   badge: 'Think Mina PR & Marketing',
   title: 'Build authority. Win market share.',
   titleEnd: 'Lead your category.',
+  // Phones show this shorter line instead of the body.
+  summary: 'Campaigns that launch brands and keep their customers.',
   body: 'We pair Gambian consumer insight with disciplined campaign execution to help brands launch faster, earn public trust and keep their customers.',
   actions: [
     {
@@ -57,39 +62,164 @@ export const agencyHero = {
   ] satisfies Array<ButtonLink>,
 }
 
-export const agencyCapabilitiesCopy = {
-  eyebrow: 'What we do',
-  title: 'Campaigns built on',
-  titleEnd: 'local insight',
-  body: 'Great products fail without clear positioning and cultural relevance. We fix both, then turn awareness into adoption.',
+// The sections below the hero follow brand-lab-new.vercel.app, at the client's request.
+export const agencyBeliefIntro = {
+  tag: 'What we believe',
+  title: 'People buy from brands they trust.',
 }
 
-export const agencyStepsCopy = {
-  eyebrow: 'Our approach',
-  title: 'A three-step campaign framework',
+export const agencyBeliefSlides = {
+  label: 'What we believe',
+  example: { id: 'example', label: 'View example', href: '/#work' },
+  previous: 'Previous slide',
+  next: 'Next slide',
+  goTo: 'Show slide',
+  slides: [
+    {
+      id: 'trust',
+      title: 'Build trust',
+      points: ['Trust is the goal, not just reach.'],
+      image: {
+        src: '/images/work/opticalia.webp',
+        alt: 'Reception of the Opticalia centre, whose launch Think Mina ran',
+        width: 548,
+        height: 672,
+      },
+    },
+    {
+      id: 'relevant',
+      title: 'Stay relevant',
+      points: ['Stay top of mind in your market.'],
+      image: {
+        src: '/images/media/fatima-khadi-show.webp',
+        alt: 'Two presenters on location for a Think Mina show',
+        width: 900,
+        height: 1200,
+      },
+    },
+    {
+      id: 'grow',
+      title: 'Grow your business',
+      points: ['Turn visibility into revenue.'],
+      image: {
+        src: '/images/work/wave-agent.webp',
+        alt: 'A customer at a Wave Mobile Money agent kiosk',
+        width: 749,
+        height: 900,
+      },
+    },
+  ] satisfies Array<BeliefSlide>,
+}
+
+export const agencyServicesIntro = {
+  tag: 'What we do',
+  title: 'PR, marketing and launches, fully managed.',
+  cta: {
+    id: 'proposal',
+    label: 'Request a proposal',
+    href: '#proposal',
+    variant: 'primary',
+  } satisfies ButtonLink,
+}
+
+// The sticky panel beside the service cards.
+export const agencyStrategyPanel = {
+  title: 'Strategy',
+  body: 'We map your market and audience before any campaign runs.',
+  image: {
+    src: '/images/divisions/talent-job-seekers.webp',
+    alt: 'The Think Mina PR & Marketing office with the team at work',
+    width: 1400,
+    height: 815,
+  },
+}
+
+export const agencyProcessIntro = {
+  tag: 'How it works',
+  title: 'From first brief to measurable growth.',
+}
+
+export const agencyProcess = {
+  label: 'How it works',
+  previous: 'Previous step',
+  next: 'Next step',
   steps: [
     {
       id: 'diagnose',
-      title: 'Diagnose & map',
-      body: 'We study your market position, competitors and the local cultural drivers before spending a dalasi on media.',
+      title: 'Diagnose',
+      body: 'Market, competitors and audience, studied first.',
+    },
+    {
+      id: 'plan',
+      title: 'Plan',
+      body: 'Goals, channels and a clear campaign calendar.',
+    },
+    {
+      id: 'create',
+      title: 'Create',
+      body: 'Content and press material from Think Mina Media.',
     },
     {
       id: 'activate',
-      title: 'Architect & activate',
-      body: 'We run joined-up PR, digital and on-the-ground activations shaped around how your audience finds and trusts brands.',
+      title: 'Activate',
+      body: 'PR, digital and on-the-ground, working together.',
     },
     {
       id: 'measure',
-      title: 'Measure & scale',
-      body: 'Clear reporting on reach, engagement, leads and customer retention, so the next step is obvious.',
+      title: 'Measure',
+      body: 'Clear reports on reach, leads and retention.',
     },
   ] satisfies Array<TitledItem>,
 }
 
-export const agencyWorkCopy = {
-  eyebrow: 'Track record',
-  title: 'Trusted across mobile money, healthcare and agribusiness',
-  body: 'A few of the launches and campaigns we have run.',
+export const agencyTestimonialsCopy = {
+  tag: 'Testimonials',
+  label: 'Client testimonials',
+  previous: 'Previous testimonial',
+  next: 'Next testimonial',
+  goTo: 'Show testimonial',
+}
+
+export const agencyPackagesIntro = {
+  tag: 'Packages',
+  title: 'Packages for every stage.',
+}
+
+export const agencyPackagesCopy = {
+  from: 'Starting at',
+  customQuote: 'Custom quote',
+  includes: 'Includes:',
+  cta: {
+    id: 'partner',
+    label: 'Partner with us',
+    href: '#proposal',
+    variant: 'primary',
+  } satisfies ButtonLink,
+}
+
+// Facts only: Bijilo base, the 15+ years claim and the client list all come from the client.
+export const agencyWhoWeAre = {
+  tag: 'Who we are',
+  paragraphs: [
+    'Think Mina PR & Marketing helps brands in The Gambia get known, trusted and chosen.',
+    'Fifteen years of local insight, with Think Mina Media, the Academy and Talent under the same roof.',
+  ],
+}
+
+export const agencyConnectCopy = {
+  title: 'Ready to grow your brand? Let us talk.',
+  cta: {
+    id: 'partner',
+    label: 'Partner with us',
+    href: '#proposal',
+    variant: 'light',
+  } satisfies ButtonLink,
+  image: {
+    src: '/images/divisions/academy-individuals.webp',
+    alt: '',
+    width: 1290,
+    height: 1008,
+  },
 }
 
 export const agencyProposalCopy = {

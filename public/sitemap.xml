@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Division pages show "coming soon" and are noindexed; add them back when VITE_FEATURES includes "divisions". -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thinkmina.com/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
+  <url><loc>https://thinkmina.com/agency</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://thinkmina.com/media</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://thinkmina.com/academy</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://thinkmina.com/talent</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://thinkmina.com/team</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
 </urlset>

@@ -1,4 +1,5 @@
 <!-- cleanstart -->
+
 # CLAUDE.md — Think Mina
 
 <Two sentences: what the product is and who it's for.> Core domains: <list>.
@@ -14,13 +15,13 @@
 
 ## 2. Commands
 
-| Task | Command |
-| --- | --- |
-| Dev server | `yarn dev` |
-| Build | `yarn build` |
-| Types | `yarn typecheck` |
-| Lint | `yarn lint` |
-| Format | `yarn format` |
+| Task              | Command                |
+| ----------------- | ---------------------- |
+| Dev server        | `yarn dev`             |
+| Build             | `yarn build`           |
+| Types             | `yarn typecheck`       |
+| Lint              | `yarn lint`            |
+| Format            | `yarn format`          |
 | Regenerate routes | `yarn generate-routes` |
 
 Every change passes `typecheck`, `lint` and `format` before it is done.

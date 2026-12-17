@@ -1,23 +1,12 @@
 import { contactFields } from '#/content/forms'
-import type { AudienceSwitchContent, HeaderNav } from '#/content/layout'
+import type { HeaderNav } from '#/content/layout'
 import type {
   ButtonLink,
   InquiryFormContent,
+  InquiryFormTab,
   PageSeo,
   TitledItem,
 } from '#/types'
-
-const audiences: AudienceSwitchContent = {
-  label: 'Academy for',
-  options: [
-    { id: 'individuals', label: 'Individuals', href: '/academy/individuals' },
-    {
-      id: 'organisations',
-      label: 'Organisations',
-      href: '/academy/organisations',
-    },
-  ],
-}
 
 export const academyReasonsCopy = {
   eyebrow: 'Why the Academy',
@@ -36,43 +25,48 @@ export const academyReasonsCopy = {
   ] satisfies Array<TitledItem>,
 }
 
-// ---- Individuals ------------------------------------------------------------
-
-export const individualsSeo: PageSeo = {
-  title: 'Academy Bootcamps & Career Training in The Gambia',
+export const academySeo: PageSeo = {
+  title: 'Academy Bootcamps & Corporate Training in The Gambia',
   description:
-    'Think Mina Academy bootcamps in digital marketing and media production, plus career readiness coaching for graduates in The Gambia.',
+    'Think Mina Academy: bootcamps and career coaching for individuals, and custom in-house training for organisations in The Gambia.',
   image: '/og/academy.png',
 }
 
-export const individualsNav: HeaderNav = {
+export const academyNav: HeaderNav = {
   pill: 'Academy',
-  audiences,
   links: [
-    { id: 'programmes', label: 'Programmes', href: '#programmes' },
+    { id: 'individuals', label: 'Individuals', href: '#individuals' },
     { id: 'cohorts', label: 'Upcoming cohorts', href: '#cohorts' },
+    { id: 'organisations', label: 'Organisations', href: '#organisations' },
     { id: 'why', label: 'Why the Academy', href: '#why' },
   ],
   cta: { id: 'enrol', label: 'Enrol now', href: '#enrol', variant: 'primary' },
 }
 
-export const individualsHero = {
+export const academyHero = {
   image: {
     src: '/images/divisions/academy-individuals.webp',
     alt: 'Young professionals celebrating together with a high five',
     width: 1290,
     height: 1008,
   },
-  badge: 'Think Mina Academy · Individuals',
+  badge: 'Think Mina Academy',
   title: 'Practical skills for',
-  titleEnd: 'modern professionals.',
-  body: 'Hands-on bootcamps and career coaching that close the gap between classroom theory and workplace reality.',
+  titleEnd: 'professionals and teams.',
+  // Phones show this shorter line instead of the body.
+  summary: 'Bootcamps for individuals, training for whole teams.',
+  body: 'Hands-on bootcamps and career coaching for individuals, and custom in-house training for organisations, closing the gap between theory and the workplace.',
   actions: [
-    { id: 'enrol', label: 'Reserve a seat', href: '#enrol', variant: 'light' },
     {
-      id: 'programmes',
-      label: 'See programmes',
-      href: '#programmes',
+      id: 'individuals',
+      label: 'For individuals',
+      href: '#individuals',
+      variant: 'light',
+    },
+    {
+      id: 'organisations',
+      label: 'For organisations',
+      href: '#organisations',
       variant: 'outline-light',
     },
   ] satisfies Array<ButtonLink>,
@@ -101,12 +95,6 @@ export const academyCohortsCopy = {
   },
 }
 
-export const individualsEnrolCopy = {
-  eyebrow: 'Enrol',
-  title: 'Invest in your career',
-  body: 'Reserve a seat on an open cohort and we will send you dates, fees and next steps.',
-}
-
 export const academyIndividualForm: InquiryFormContent = {
   id: 'academy-individual',
   subject: 'Academy enrolment',
@@ -130,68 +118,11 @@ export const academyIndividualForm: InquiryFormContent = {
   ],
 }
 
-// ---- Organisations ----------------------------------------------------------
-
-export const organisationsSeo: PageSeo = {
-  title: 'Corporate Training for Teams in The Gambia',
-  description:
-    'Custom in-house training from Think Mina Academy: customer experience, sales and negotiation, and leadership for organisations in The Gambia.',
-  image: '/og/academy.png',
-}
-
-export const organisationsNav: HeaderNav = {
-  pill: 'Academy',
-  audiences,
-  links: [
-    { id: 'programmes', label: 'Programmes', href: '#programmes' },
-    { id: 'why', label: 'Why the Academy', href: '#why' },
-  ],
-  cta: {
-    id: 'enrol',
-    label: 'Request training',
-    href: '#enrol',
-    variant: 'primary',
-  },
-}
-
-export const organisationsHero = {
-  image: {
-    src: '/images/divisions/academy-session.webp',
-    alt: 'A Think Mina team working session around a meeting table',
-    width: 1400,
-    height: 1050,
-  },
-  badge: 'Think Mina Academy · Organisations',
-  title: 'Training that lifts',
-  titleEnd: 'your whole team.',
-  body: 'Custom in-house programmes in customer experience, sales and leadership, shaped around your goals and your people.',
-  actions: [
-    {
-      id: 'enrol',
-      label: 'Request corporate training',
-      href: '#enrol',
-      variant: 'light',
-    },
-    {
-      id: 'programmes',
-      label: 'See programmes',
-      href: '#programmes',
-      variant: 'outline-light',
-    },
-  ] satisfies Array<ButtonLink>,
-}
-
 export const organisationsProgrammesCopy = {
   eyebrow: 'Custom corporate training',
   title: 'Programmes for',
   titleEnd: 'employers & institutions',
   body: 'Delivered at your offices or ours, and tailored to your sector and your team.',
-}
-
-export const organisationsEnrolCopy = {
-  eyebrow: 'Corporate training',
-  title: 'Upskill your team',
-  body: 'Tell us what your team needs and we will shape a programme around it.',
 }
 
 export const academyCorporateForm: InquiryFormContent = {
@@ -228,3 +159,19 @@ export const academyCorporateForm: InquiryFormContent = {
     },
   ],
 }
+
+export const academyEnrolCopy = {
+  eyebrow: 'Enrol',
+  title: 'Invest in your career or your team',
+  body: 'Reserve a seat on an open cohort, or tell us what your team needs and we will shape a programme around it.',
+  tabsLabel: 'Who is enrolling',
+}
+
+export const academyFormTabs: Array<InquiryFormTab> = [
+  { id: 'enrol-individual', label: 'Individuals', form: academyIndividualForm },
+  {
+    id: 'enrol-organisation',
+    label: 'Organisations',
+    form: academyCorporateForm,
+  },
+]
