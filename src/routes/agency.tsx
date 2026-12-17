@@ -11,12 +11,14 @@ import { ComingSoon } from '#/components/coming-soon/coming-soon'
 import { ConversionBlock } from '#/components/division/conversion-block'
 import { DeskPhones } from '#/components/division/desk-phones'
 import { DivisionHero } from '#/components/division/division-hero'
+import { ServicesIndex } from '#/components/division/services-index'
 import { InquiryForm } from '#/components/forms/inquiry-form'
 import { DivisionLayout } from '#/components/layout/division-layout'
 import { FEATURES } from '#/constants/features'
 import {
   agencyBeliefIntro,
   agencyHero,
+  agencyWhatWeDoCopy,
   agencyNav,
   agencyPackagesIntro,
   agencyProcessIntro,
@@ -50,7 +52,8 @@ export const Route = createFileRoute('/agency')({
 function AgencyPage() {
   return (
     <DivisionLayout slug="agency" nav={agencyNav}>
-      <DivisionHero {...agencyHero} highlights={{ slug: 'agency' }} />
+      <DivisionHero {...agencyHero} />
+      <ServicesIndex slug="agency" {...agencyWhatWeDoCopy} />
       <div className="bg-surface">
         <SectionIntro {...agencyBeliefIntro} />
         <BeliefCarousel />

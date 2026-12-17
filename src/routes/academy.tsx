@@ -5,6 +5,7 @@ import { CapabilityGrid } from '#/components/division/capability-grid'
 import { ConversionBlock } from '#/components/division/conversion-block'
 import { DeskPhones } from '#/components/division/desk-phones'
 import { DivisionHero } from '#/components/division/division-hero'
+import { ServicesIndex } from '#/components/division/services-index'
 import { ReasonsList } from '#/components/division/reasons-list'
 import { InquiryFormTabs } from '#/components/forms/inquiry-form-tabs'
 import { DivisionLayout } from '#/components/layout/division-layout'
@@ -13,6 +14,7 @@ import {
   academyEnrolCopy,
   academyFormTabs,
   academyHero,
+  academyWhatWeDoCopy,
   academyNav,
   academyReasonsCopy,
   academySeo,
@@ -44,7 +46,8 @@ function AcademyPage() {
 
   return (
     <DivisionLayout slug="academy" nav={academyNav}>
-      <DivisionHero {...academyHero} highlights={{ slug: 'academy' }} />
+      <DivisionHero {...academyHero} />
+      <ServicesIndex slug="academy" {...academyWhatWeDoCopy} />
       <CapabilityGrid
         slug="academy"
         group="individuals"

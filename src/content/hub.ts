@@ -8,7 +8,6 @@ export const hubSeo: PageSeo = {
 }
 
 export const heroCopy = {
-  badge: 'Think Mina Group · Bijilo, The Gambia',
   title: ['One group.', 'Four engines for growth.'],
   // Phones show this shorter line instead of the body.
   summary: 'PR, media, training and recruitment under one roof.',

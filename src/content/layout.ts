@@ -69,10 +69,6 @@ export const footerCopy = {
   rights: 'All rights reserved.',
 }
 
-export const divisionHeroCopy = {
-  highlights: 'What we do',
-}
-
 export const notFoundCopy = {
   title: 'Page not found',
   body: 'This page may have moved. Start from our four divisions instead.',

@@ -4,6 +4,7 @@ import { CapabilityGrid } from '#/components/division/capability-grid'
 import { ConversionBlock } from '#/components/division/conversion-block'
 import { DeskPhones } from '#/components/division/desk-phones'
 import { DivisionHero } from '#/components/division/division-hero'
+import { ServicesIndex } from '#/components/division/services-index'
 import { StepsList } from '#/components/division/steps-list'
 import { InquiryFormTabs } from '#/components/forms/inquiry-form-tabs'
 import { DivisionLayout } from '#/components/layout/division-layout'
@@ -16,6 +17,7 @@ import {
   talentContactCopy,
   talentFormTabs,
   talentHero,
+  talentWhatWeDoCopy,
   talentNav,
   talentSeo,
 } from '#/content/talent'
@@ -39,7 +41,8 @@ function TalentPage() {
 
   return (
     <DivisionLayout slug="talent" nav={talentNav}>
-      <DivisionHero {...talentHero} highlights={{ slug: 'talent' }} />
+      <DivisionHero {...talentHero} />
+      <ServicesIndex slug="talent" {...talentWhatWeDoCopy} />
       <CapabilityGrid slug="talent" {...employersCapabilitiesCopy} />
       <StepsList id="process" {...employersStepsCopy} />
       <StepsList id="job-seekers" muted={false} {...jobSeekersStepsCopy} />

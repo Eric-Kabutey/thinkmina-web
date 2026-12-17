@@ -5,6 +5,7 @@ import type {
   InquiryFormContent,
   InquiryFormTab,
   PageSeo,
+  ServicesIndexGroup,
   TitledItem,
 } from '#/types'
 
@@ -38,7 +39,6 @@ export const talentHero = {
     width: 1280,
     height: 852,
   },
-  badge: 'Think Mina Talent & Staffing',
   title: 'The right people,',
   titleEnd: 'vetted and ready to deliver.',
   // Phones show this shorter line instead of the body.
@@ -58,6 +58,14 @@ export const talentHero = {
       variant: 'outline-light',
     },
   ] satisfies Array<ButtonLink>,
+}
+
+export const talentWhatWeDoCopy = {
+  eyebrow: 'What we do',
+  title: 'Hiring, staffing',
+  titleEnd: 'and the HR behind it.',
+  body: 'Everything an employer needs to find, place and keep good people in The Gambia.',
+  groups: [{ href: '#services' }] satisfies Array<ServicesIndexGroup>,
 }
 
 export const employersCapabilitiesCopy = {

@@ -5,6 +5,7 @@ import type {
   ButtonLink,
   InquiryFormContent,
   PageSeo,
+  ServicesIndexGroup,
   TitledItem,
 } from '#/types'
 
@@ -33,7 +34,6 @@ export const mediaNav: HeaderNav = {
 }
 
 export const mediaHero = {
-  badge: 'Think Mina Media (TMM)',
   title: 'Visual storytelling',
   titleEnd: 'that moves audiences.',
   // Phones show this shorter line instead of the body.
@@ -53,6 +53,14 @@ export const mediaHero = {
       variant: 'outline-light',
     },
   ] satisfies Array<ButtonLink>,
+}
+
+export const mediaWhatWeDoCopy = {
+  eyebrow: 'What we do',
+  title: 'Stories made',
+  titleEnd: 'for every screen.',
+  body: 'Broadcast, documentary, live and social, all shot and finished by one in-house crew.',
+  groups: [{ href: '#services' }] satisfies Array<ServicesIndexGroup>,
 }
 
 export const mediaCapabilitiesCopy = {

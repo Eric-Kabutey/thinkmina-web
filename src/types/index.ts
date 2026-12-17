@@ -96,6 +96,15 @@ export interface PricingPackage {
   featured?: boolean
 }
 
+// One block of the "What we do" index under a division hero.
+export interface ServicesIndexGroup {
+  // Academy splits its tracks into pathways; other divisions list everything in one group.
+  group?: Capability['group']
+  label?: string
+  // The section further down the page that covers these services in full.
+  href: string
+}
+
 export interface Capability {
   id: string
   division: DivisionSlug

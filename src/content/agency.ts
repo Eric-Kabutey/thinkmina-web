@@ -6,6 +6,7 @@ import type {
   ButtonLink,
   InquiryFormContent,
   PageSeo,
+  ServicesIndexGroup,
   TitledItem,
 } from '#/types'
 
@@ -40,7 +41,6 @@ export const agencyHero = {
     width: 1400,
     height: 1050,
   },
-  badge: 'Think Mina PR & Marketing',
   title: 'Build authority. Win market share.',
   titleEnd: 'Lead your category.',
   // Phones show this shorter line instead of the body.
@@ -63,6 +63,14 @@ export const agencyHero = {
 }
 
 // The sections below the hero follow brand-lab-new.vercel.app, at the client's request.
+export const agencyWhatWeDoCopy = {
+  eyebrow: 'What we do',
+  title: 'Four ways we build',
+  titleEnd: 'brands people trust.',
+  body: 'From the story you tell the press to the launch, the ads and the room on the day.',
+  groups: [{ href: '#services' }] satisfies Array<ServicesIndexGroup>,
+}
+
 export const agencyBeliefIntro = {
   tag: 'What we believe',
   title: 'People buy from brands they trust.',

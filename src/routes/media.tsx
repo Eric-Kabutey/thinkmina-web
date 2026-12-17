@@ -3,6 +3,7 @@ import { CapabilityGrid } from '#/components/division/capability-grid'
 import { ConversionBlock } from '#/components/division/conversion-block'
 import { DeskPhones } from '#/components/division/desk-phones'
 import { DivisionHero } from '#/components/division/division-hero'
+import { ServicesIndex } from '#/components/division/services-index'
 import { ProductionGallery } from '#/components/division/production-gallery'
 import { ReasonsList } from '#/components/division/reasons-list'
 import { InquiryForm } from '#/components/forms/inquiry-form'
@@ -11,6 +12,7 @@ import {
   mediaCapabilitiesCopy,
   mediaGalleryCopy,
   mediaHero,
+  mediaWhatWeDoCopy,
   mediaNav,
   mediaQuoteCopy,
   mediaQuoteForm,
@@ -42,7 +44,8 @@ function MediaPage() {
 
   return (
     <DivisionLayout slug="media" nav={mediaNav}>
-      <DivisionHero video {...mediaHero} highlights={{ slug: 'media' }} />
+      <DivisionHero video {...mediaHero} />
+      <ServicesIndex slug="media" {...mediaWhatWeDoCopy} />
       <CapabilityGrid slug="media" {...mediaCapabilitiesCopy} />
       <ProductionGallery id="work" {...mediaGalleryCopy} />
       <ReasonsList id="why" {...mediaReasonsCopy} />

@@ -1,7 +1,6 @@
 import { BackgroundVideo } from '#/components/common/background-video'
 import { Container } from '#/components/common/container'
 import { HeroActions } from '#/components/common/hero-actions'
-import { HeroBadge } from '#/components/common/hero-badge'
 import { HeroChips } from '#/components/common/hero-chips'
 import { HeroOrbits } from '#/components/common/hero-orbits'
 import { Reveal } from '#/components/common/reveal'
@@ -11,7 +10,7 @@ import { useDivisionsQuery } from '#/hooks/queries/divisions.query'
 import { cn } from '#/lib/utils'
 
 // The reel fills the hero and runs up under the clear header (-mt-16); svh keeps phones from jumping.
-// The orbits, pulsing badge and division tags borrow the coming-soon look (on trial on the hub).
+// The orbits and division tags borrow the coming-soon look (on trial on the hub).
 export function HomeHero() {
   const { data: divisions = [] } = useDivisionsQuery()
 
@@ -24,11 +23,8 @@ export function HomeHero() {
       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-cinema/70 to-transparent max-sm:hidden" />
       <HeroOrbits />
       <Container className="relative flex flex-col items-start pt-40 pb-12 text-left text-white sm:items-center sm:pt-44 sm:pb-32 sm:text-center">
-        <Reveal className="max-sm:hidden">
-          <HeroBadge>{heroCopy.badge}</HeroBadge>
-        </Reveal>
         <Reveal delay={0.1}>
-          <h1 className="font-display text-[2.6rem] leading-[1.08] sm:mt-6 sm:text-7xl sm:leading-[0.98] font-normal tracking-tight sm:text-7xl lg:text-[5.5rem]">
+          <h1 className="font-display text-[2.6rem] leading-[1.08] sm:text-7xl sm:leading-[0.98] font-normal tracking-tight sm:text-7xl lg:text-[5.5rem]">
             {heroCopy.title.map((line, index) => (
               <span
                 key={line}

@@ -9,7 +9,6 @@ interface ComingSoonPage {
 }
 
 export const comingSoonCopy = {
-  badge: 'Launching soon',
   title: ['We’re building something', 'worth the wait.'],
   body: 'This page is on its way. Until it launches, talk to us directly and we will help you today.',
   whatsapp: 'Message us on WhatsApp',

@@ -5,6 +5,7 @@ import type {
   InquiryFormContent,
   InquiryFormTab,
   PageSeo,
+  ServicesIndexGroup,
   TitledItem,
 } from '#/types'
 
@@ -50,7 +51,6 @@ export const academyHero = {
     width: 1290,
     height: 1008,
   },
-  badge: 'Think Mina Academy',
   title: 'Practical skills for',
   titleEnd: 'professionals and teams.',
   // Phones show this shorter line instead of the body.
@@ -70,6 +70,17 @@ export const academyHero = {
       variant: 'outline-light',
     },
   ] satisfies Array<ButtonLink>,
+}
+
+export const academyWhatWeDoCopy = {
+  eyebrow: 'What we do',
+  title: 'Training for people',
+  titleEnd: 'and the teams they join.',
+  body: 'Open bootcamps for individuals and graduates, and custom programmes for organisations.',
+  groups: [
+    { group: 'individuals', label: 'For individuals', href: '#individuals' },
+    { group: 'employers', label: 'For organisations', href: '#organisations' },
+  ] satisfies Array<ServicesIndexGroup>,
 }
 
 export const individualsProgrammesCopy = {

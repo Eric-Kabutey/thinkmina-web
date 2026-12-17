@@ -1,7 +1,6 @@
 import { Container } from '#/components/common/container'
 import { HeroActions } from '#/components/common/hero-actions'
 import { HeroBackdrop } from '#/components/common/hero-backdrop'
-import { HeroBadge } from '#/components/common/hero-badge'
 import { HeroChips } from '#/components/common/hero-chips'
 import { Reveal } from '#/components/common/reveal'
 import { SiteHeader } from '#/components/layout/site-header'
@@ -42,13 +41,8 @@ export function ComingSoon({ slug }: { slug: DivisionSlug }) {
         <HeroBackdrop image={page.image} />
 
         <Container className="relative flex flex-col items-center pt-36 pb-24 text-center sm:pt-40">
-          <Reveal>
-            <HeroBadge>
-              {division.name} · {comingSoonCopy.badge}
-            </HeroBadge>
-          </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-6 max-w-4xl font-display text-5xl leading-[1.02] font-normal tracking-tight text-balance sm:text-7xl">
+            <h1 className="max-w-4xl font-display text-5xl leading-[1.02] font-normal tracking-tight text-balance sm:text-7xl">
               <span className="block">{comingSoonCopy.title[0]}</span>
               <span className="block font-light text-white/90">
                 {comingSoonCopy.title[1]}
